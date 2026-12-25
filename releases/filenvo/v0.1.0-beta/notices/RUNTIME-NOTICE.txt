@@ -1,0 +1,15 @@
+# Microsoft WebView2 Runtime notice and distribution condition
+
+Filenvo uses Microsoft Edge WebView2. Native Loader and Rust-wrapper notices are separate under docs/third-party/. The Evergreen Runtime is a Microsoft product, is not bundled here, and is not relicensed as Apache-2.0. The installer may retrieve it from Microsoft when missing; offline systems need an appropriately obtained Runtime present before startup.
+
+## Privacy and required notices
+
+The WebView2 Runtime includes Microsoft Defender SmartScreen and can collect/send end-user information to Microsoft. Read the Microsoft Privacy Statement at https://aka.ms/privacy and Edge Privacy Whitepaper at https://learn.microsoft.com/en-us/microsoft-edge/privacy-whitepaper#smartscreen . Runtime diagnostics and updates are separate from AI provider requests and Filenvo session Cloud consent. Built-in Offline means no remote AI HTTP, not a promise that the Microsoft Runtime never communicates. Security protections remain enabled.
+
+For applicable Windows 7/8.1 use, the supplied Runtime terms require notice that it may periodically check for and install updates without further notice. This notice does not claim support for those operating systems.
+
+## Agreement delivery remains required
+
+The original official Evergreen terms HTML and readable text are in docs/third-party/licenses/webview2-runtime/. Their distribution conditions require downstream agreement and notices; copying these files alone does not establish agreement. Before publication, the owner must approve and verify an end-user/distributor agreement and notice workflow for the installer fallback, including review of the terms' download-link restrictions. No terms were accepted on anyone's behalf; no Runtime installer was downloaded or executed here.
+
+The included terms are a 16 December 2026 snapshot, not a replacement for terms accompanying a later Runtime. Consult Microsoft's official WebView2 product/documentation pages. Do not disable SmartScreen to avoid a disclosure obligation.

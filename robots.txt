@@ -1,3 +1,10 @@
 User-agent: *
 Allow: /
+# Non-page assets and internal paths are excluded from search discovery.
+# Private material must remain absent from the deployed output.
+Disallow: /pagefind/
+Disallow: /releases/
+Disallow: /_integration/
+Disallow: /verification/
+Disallow: /backup/
 Sitemap: https://drkavinet.tech/sitemap.xml

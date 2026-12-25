@@ -1,0 +1,49 @@
+# Filenvo Privacy
+
+DRKAVINET · AI File Manager · v0.1.0-beta
+
+## Provider modes
+
+| Mode | Processing and requirements |
+|---|---|
+| Built-in Offline | Fresh default; in-process rules/templates with no remote AI HTTP |
+| Local AI | A configured loopback HTTP runtime and separately available model on this computer |
+| Cloud AI | Requests to the OpenAI-compatible endpoint/model you explicitly configure, only after session consent |
+
+Fresh Cloud endpoint/model fields are empty and timeout is 60 seconds. Valid saved settings remain unchanged. Intentional environment overrides are supported for configured installations; they do not constitute cloud consent. Filenvo does not automatically choose a different provider, install a runtime or download a model.
+
+## What Cloud may receive
+
+After consent, requests may contain typed prompts, conversation turns used as context and permitted read-only filesystem metadata such as names and counts. Paths or personal details typed into prompts can leave the computer. These flows do not claim to upload file contents, but users should avoid including sensitive material in prompts.
+
+The destination is the configured base URL, not an endpoint selected by Filenvo for a fresh profile. Custom HTTP endpoints are supported; HTTPS-only enforcement is not claimed. Prefer HTTPS for remote services. External providers control their own retention, logging, training policies and fees; Filenvo cannot erase data already accepted by them.
+
+## Consent and API keys
+
+Selecting Cloud or saving an API key is **not consent**. Cloud consent starts disabled and lasts only for the running session. Missing/denied consent refuses cloud requests. Revocation blocks subsequent cloud calls, cancels an active cloud agent run and removes agent-originated session lines to reduce later retransmission. Mock and Local remain usable without Cloud consent.
+
+Cloud credentials use the OS keyring integration. Settings display only whether a key is configured, never the stored key. Removing a local key does not erase remote provider logs. Keep API keys out of prompts, public reports and source repositories.
+
+## Local conversation memory
+
+Memory is off until **Remember this chat on this computer** is enabled. Saved chat uses a local conversation-memory database with 1, 7 or 30 day retention. Expired turns are removed on load. Clear stored conversations affects this store only; New Chat clears the active session and replaces its saved chat when memory is enabled.
+
+Stored chat is not a guaranteed encrypted transcript store. Restored turns may be used on later assistant requests through the normal provider/consent path; the memory store does not transmit them independently.
+
+## Local task history and operation records
+
+Task history is off until **Remember task summaries on this computer** is enabled. It stores short summaries of searches, advice, previews and cancelled tasks, with 1, 7 or 30 day retention. It does not store file contents, credentials or approval tickets. Clear task history affects those summaries only. A later request may use a retrieved summary through the normal consent rules.
+
+Operation history records completed manual operations. The execution journal is separate. Neither history nor conversation memory authorizes, replays or silently rebinds an operation; continuing a task requires fresh planning.
+
+## File browsing and installation data
+
+Ordinary directory refresh is read-only. It does not silently rerun Advanced Search or send directory listings to an AI provider. Process-local listing tokens help preserve selection and are not execution authority.
+
+Local settings and history may remain after uninstall unless the user explicitly chooses the installer's app-data deletion option. Back up wanted data first; verify the choices shown by the approved installer. Public downloads and source exports must not include anyone's local settings, databases, logs or credentials.
+
+AI mutation execution is unavailable in this Beta. See [Security](SECURITY.md) and [Known limitations](KNOWN_LIMITATIONS.md). Privacy or security concerns can be reported privately using the contact in SECURITY.md.
+
+## Microsoft WebView2 Runtime
+
+The UI uses the separate Microsoft WebView2 Runtime, which can send diagnostic/SmartScreen data to Microsoft and check for updates. This is separate from AI provider requests and is not controlled by Filenvo Cloud consent. See [Runtime notice](RUNTIME-NOTICE.md), Microsoft privacy disclosures and supplied Runtime terms. Security protections remain enabled.

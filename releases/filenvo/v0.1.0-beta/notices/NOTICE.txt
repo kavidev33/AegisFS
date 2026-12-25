@@ -1,0 +1,15 @@
+Filenvo — AI File Manager
+A DRKAVINET product — https://drkavinet.tech/
+Copyright 2026 the AI File Manager authors
+
+This product is licensed under the Apache License, Version 2.0.
+See the LICENSE file supplied with the source and binary release materials.
+
+Third-party components retain their original copyrights and license terms.
+The accompanying third-party notices, license texts and source-availability
+information are part of the release materials and must be retained when
+redistributing applicable components. Dependency versions are recorded in
+the supplied lockfiles and component inventory; lockfiles are not licenses.
+
+DRKAVINET is the product publisher. This notice does not replace third-party
+notices or assert ownership of third-party contributions.

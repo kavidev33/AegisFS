@@ -1,0 +1,228 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Planned owner-controlled identities and optional AI gateway"><meta name="theme-color" content="#0B1120"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="canonical" href="https://drkavinet.tech/the-aegis/bot/docs/integrations/"><title>Bot identities and AI providers — AegisBot Documentation</title><script>
+      (() => {
+        const key = "drkavinet-theme";
+        let saved; try { saved = localStorage.getItem(key); } catch {}
+        const theme = saved === "light" || saved === "dark" ? saved : "system";
+        const root = document.documentElement;
+        if (theme === "system") root.removeAttribute("data-theme");
+        else root.setAttribute("data-theme", theme);
+        document.addEventListener("DOMContentLoaded", () => {
+          const buttons = document.querySelectorAll("[data-theme-choice]");
+          const updateTheme = (value) => {
+            if (value === "system") {
+              root.removeAttribute("data-theme");
+              try { localStorage.removeItem(key); } catch {}
+            } else {
+              root.setAttribute("data-theme", value);
+              try { localStorage.setItem(key, value); } catch {}
+            }
+            buttons.forEach((button) => {
+              button.setAttribute("aria-pressed", String(button.dataset.themeChoice === value));
+            });
+          };
+          buttons.forEach((button) => {
+            button.setAttribute("aria-pressed", String(button.dataset.themeChoice === theme));
+            button.addEventListener("click", () => {
+              updateTheme(button.dataset.themeChoice);
+            });
+          });
+        });
+      })();
+    </script><link rel="stylesheet" href="/_astro/_slug_.BEHEUd6L.css"></head> <body data-brand="aegis"> <a class="skip-link" href="#main-content">Skip to content</a> <header class="site-header" data-pagefind-ignore="all"> <div class="container header-inner"> <a class="brand" href="/" aria-label="DRKAVINET home"> <img class="brand-mark brand-logo" src="/assets/drkavinet/mark.webp" alt="" width="40" height="40"> <span>DRKAVINET</span> </a> <nav class="primary-nav" aria-label="Primary navigation"> <ul class="nav-list"> <li><a href="/">Home</a></li> <li> <details class="products-menu"> <summary>Projects</summary> <div class="products-panel"> <a href="/filenvo/"><span>Filenvo</span><small>Windows file manager</small></a> <a href="/the-aegis/"><span>THE AEGIS</span><small>Research &amp; engineering</small></a> </div> </details> </li> <li><a href="/about/">About</a></li> <li><a href="/contact/">Contact</a></li> </ul> </nav> <div class="header-actions"> <div class="theme-controls" role="group" aria-label="Color theme"> <button class="theme-button" type="button" data-theme-choice="system" aria-label="Use system theme" aria-pressed="true" title="System theme"> <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="10" rx="2"></rect><path d="M7 17h6m-3-4v4"></path></svg> </button> <button class="theme-button" type="button" data-theme-choice="light" aria-label="Use light theme" aria-pressed="false" title="Light theme"> <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3"></circle><path d="M10 1.8v2m0 12.4v2M1.8 10h2m12.4 0h2M4.2 4.2l1.4 1.4m8.8 8.8 1.4 1.4m0-11.6-1.4 1.4m-8.8 8.8-1.4 1.4"></path></svg> </button> <button class="theme-button" type="button" data-theme-choice="dark" aria-label="Use dark theme" aria-pressed="false" title="Dark theme"> <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7.2 7.2 0 1 0 8.7 8.7Z"></path></svg> </button> </div> <details class="nav-disclosure"> <summary aria-label="Open navigation menu"> <span class="menu-icon" aria-hidden="true"><span></span><span></span></span> <span class="menu-label">Menu</span> </summary> <nav class="mobile-menu" aria-label="Mobile navigation"> <a href="/">Home</a> <details> <summary>Projects</summary> <div class="mobile-submenu"> <a href="/filenvo/">Filenvo</a> <a href="/the-aegis/">THE AEGIS</a> </div> </details> <a href="/about/">About</a> <a href="/contact/">Contact</a> </nav> </details> </div> </div> </header> <main id="main-content"> <nav class="product-subnav" aria-label="AegisBot navigation"> <div class="container product-subnav-inner"> <span class="product-subnav-brand">AegisBot</span> <div class="product-subnav-links"> <a href="/the-aegis/bot/">Overview</a><a href="/the-aegis/bot/docs/" aria-current="page">Docs</a> </div> </div> </nav> <nav class="container breadcrumb" aria-label="Breadcrumb" data-pagefind-ignore="all"> <a href="/the-aegis/">THE AEGIS</a><span aria-hidden="true">/</span><a href="/the-aegis/bot/">AegisBot</a><span aria-hidden="true">/</span><a href="/the-aegis/bot/docs/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Bot identities and AI providers</span> </nav> <div class="container docs-toolbar"> <div data-pagefind-ignore="all"><button class="docs-search-trigger" type="button" aria-haspopup="dialog" aria-controls="docs-search-dialog"> <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m12.5 12.5 4 4"></path></svg> <span>Search docs</span> <kbd>Ctrl K</kbd> </button> </div> <dialog class="docs-search-dialog" data-pagefind-ignore="all" id="docs-search-dialog" aria-label="Search AegisBot documentation" data-docs-scope="/the-aegis/bot/docs/"> <div class="docs-search-panel"> <div class="docs-search-input-row"> <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m12.5 12.5 4 4"></path></svg> <label class="sr-only" for="docs-search-input">Search documentation</label> <input id="docs-search-input" type="search" autocomplete="off" placeholder="Search AegisBot documentation"> <button class="docs-search-close" type="button" aria-label="Close search">Esc</button> </div> <div class="docs-search-status" role="status" aria-live="polite">Type to search the documentation.</div> <div class="docs-search-results" id="docs-search-results"></div> </div> </dialog> <script>
+  (() => {
+    const trigger = document.querySelector('.docs-search-trigger');
+    const dialog = document.querySelector('#docs-search-dialog');
+    const input = document.querySelector('#docs-search-input');
+    const results = document.querySelector('#docs-search-results');
+    const status = document.querySelector('.docs-search-status');
+    const closeButton = document.querySelector('.docs-search-close');
+    if (!trigger || !dialog || !input || !results || !status) return;
+    const scope = dialog.dataset.docsScope;
+
+    let pagefind;
+    let searchRun = 0;
+    let activeResult = -1;
+
+    const open = () => {
+      if (dialog.open) {
+        input.focus();
+        return;
+      }
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
+      requestAnimationFrame(() => input.focus());
+    };
+    const close = () => {
+      if (typeof dialog.close === 'function') dialog.close();
+      else dialog.removeAttribute('open');
+      trigger.focus();
+    };
+
+    trigger.addEventListener('click', open);
+    closeButton?.addEventListener('click', close);
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      close();
+    });
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) close();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        open();
+      }
+      if (event.key === 'Escape' && dialog.open) {
+        event.preventDefault();
+        close();
+      }
+    });
+
+    function renderExcerpt(target, excerpt) {
+      let highlighted = null;
+      const tokens = String(excerpt ?? '').split(/(<\/?mark>)/gi);
+
+      tokens.forEach((token) => {
+        if (token.toLowerCase() === '<mark>' && !highlighted) {
+          highlighted = document.createElement('mark');
+          target.appendChild(highlighted);
+        } else if (token.toLowerCase() === '</mark>' && highlighted) {
+          highlighted = null;
+        } else {
+          (highlighted ?? target).appendChild(document.createTextNode(token));
+        }
+      });
+    }
+
+    function renderResults(items) {
+      const links = items.flatMap((item) => {
+        let url;
+        try {
+          url = new URL(String(item.url ?? ''), location.href);
+        } catch {
+          return [];
+        }
+        if (url.origin !== location.origin || !url.pathname.startsWith(scope)) return [];
+
+        const link = document.createElement('a');
+        link.className = 'docs-search-result';
+        link.href = `${url.pathname}${url.search}${url.hash}`;
+
+        const title = document.createElement('strong');
+        title.textContent = String(item.meta?.title || item.url || 'Documentation');
+        const excerpt = document.createElement('span');
+        renderExcerpt(excerpt, item.excerpt);
+        link.append(title, excerpt);
+        return [link];
+      });
+
+      activeResult = -1;
+      results.replaceChildren(...links);
+      links.forEach((link, index) => {
+        link.addEventListener('keydown', (event) => {
+          if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+          event.preventDefault();
+          const nextIndex = event.key === 'ArrowDown'
+            ? Math.min(index + 1, links.length - 1)
+            : Math.max(index - 1, -1);
+          activeResult = nextIndex;
+          if (nextIndex < 0) input.focus();
+          else links[nextIndex].focus();
+          links.forEach((result, resultIndex) => result.classList.toggle('is-keyboard-active', resultIndex === activeResult));
+        });
+      });
+      return links.length;
+    }
+
+    async function runSearch(query) {
+      const run = ++searchRun;
+      if (!query.trim()) {
+        results.replaceChildren();
+        activeResult = -1;
+        status.textContent = 'Type to search the documentation.';
+        return;
+      }
+      if (!pagefind) {
+        try {
+          pagefind = await import('/pagefind/pagefind.js');
+          await pagefind.init?.();
+        } catch {
+          status.textContent = 'Search is available in the production build.';
+          results.replaceChildren();
+          return;
+        }
+      }
+      try {
+        const search = await pagefind.search(query);
+        if (run !== searchRun) return;
+        const all = await Promise.all(search.results.map((result) => result.data()));
+        if (run !== searchRun) return;
+        const scoped = all.filter((item)=>{try{const url=new URL(item.url,location.href);return url.origin===location.origin&&url.pathname.startsWith(scope)}catch{return false}});
+        renderResults(scoped.slice(0, 8));
+        status.textContent = scoped.length ? `${scoped.length} result${scoped.length === 1 ? '' : 's'} for “${query}”.` : `No results found for “${query}”.`;
+      } catch {
+        if(run===searchRun){results.replaceChildren();status.textContent="Search is temporarily unavailable.";}
+      }
+    }
+
+    input.addEventListener('input', () => runSearch(input.value));
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown' && results.firstElementChild) {
+        event.preventDefault();
+        activeResult = 0;
+        results.firstElementChild.focus();
+        results.firstElementChild.classList.add('is-keyboard-active');
+      }
+    });
+  })();
+</script> </div> <div class="container docs-shell"> <aside class="docs-sidebar" aria-label="AegisBot documentation" data-pagefind-ignore="all"> <details open> <summary>Docs navigation</summary> <div class="docs-sidebar-inner"> <section class="docs-category"> <h2>Start here</h2> <a href="/the-aegis/bot/docs/overview/">Overview</a> </section><section class="docs-category"> <h2>Engineering</h2> <a href="/the-aegis/bot/docs/architecture/">Core architecture</a><a href="/the-aegis/bot/docs/security/">Security architecture</a><a href="/the-aegis/bot/docs/integrations/" aria-current="page">Bot identities and AI providers</a><a href="/the-aegis/bot/docs/privacy/">Privacy and data management</a> </section><section class="docs-category"> <h2>Features</h2> <a href="/the-aegis/bot/docs/dashboard/">Unified web dashboard</a><a href="/the-aegis/bot/docs/delivery-engine/">Delivery engine</a><a href="/the-aegis/bot/docs/modules/">Modular ecosystem</a> </section><section class="docs-category"> <h2>Project</h2> <a href="/the-aegis/bot/docs/deployment/">Self-hosting and deployment</a><a href="/the-aegis/bot/docs/roadmap/">Roadmap and availability</a><a href="/the-aegis/bot/docs/faq/">FAQ</a> </section> </div> </details> </aside> <article class="article-content" data-pagefind-body> <p class="eyebrow">AegisBot documentation · editorial draft ·  Architecture specification 1.0</p>  <h1>Bot identities and AI providers</h1><p><strong>Status:</strong> Architecture planning. All capabilities below are proposed; implementation, security validation and public availability are not established.</p>
+<h2 id="bring-your-own-bot-and-ai-keys">Bring Your Own Bot and AI Keys</h2>
+<h3 id="bring-your-own-bot-identity-byob">Bring Your Own Bot Identity (BYOB)</h3>
+<p>AegisBot is designed to connect bot identities created and controlled by the instance administrator. Communities retain control over their Discord and Telegram bot identities rather than relying on a centrally operated AegisBot bot account.</p>
+<p>The initial design assumes one identity per platform in each instance, with multiple authorized community destinations supported. Additional identities per instance remain a possible future extension.</p>
+<h3 id="bring-your-own-key-byok">Bring Your Own Key (BYOK)</h3>
+<p>Optional AI features are intended to operate through the AegisBot AI Gateway. Proposed integrations include OpenAI, Gemini, Anthropic, and OpenRouter.</p>
+<p>The gateway will mediate provider access, configuration, model selection, quotas, and usage controls. Plugins should receive approved AI capabilities rather than raw provider credentials by default.</p>
+<p>External AI processing may involve provider charges and data transmission to third-party services. These integrations are intended to be optional, with appropriate configuration and privacy disclosures.</p>  <script type="module">document.querySelectorAll("[data-diagram]").forEach(a=>{const d=(e,t)=>{const o=t.target.closest("[data-node]");if(!o)return;const c=o.dataset.node;e.querySelectorAll("[data-node]").forEach(n=>n.setAttribute("aria-pressed",String(n.dataset.node===c))),e.querySelectorAll(".diagram-edge").forEach(n=>n.classList.toggle("is-dimmed",!!c&&n.dataset.from!==c&&n.dataset.to!==c))};a.addEventListener("click",e=>d(a,e)),a.querySelector("[data-enlarge]")?.addEventListener("click",()=>{const e=document.createElement("dialog");e.className="visual-dialog",e.setAttribute("aria-label",a.querySelector("h2")?.textContent??"Architecture diagram");const t=document.createElement("button");t.type="button",t.className="button",t.textContent="Close fullscreen";const o=a.querySelector(".diagram-content").cloneNode(!0);e.append(t,o),document.body.append(e),o.addEventListener("click",c=>d(o,c)),t.addEventListener("click",()=>e.close()),e.addEventListener("close",()=>{e.remove(),a.querySelector("[data-enlarge]")?.focus()}),e.showModal(),t.focus()})});</script> <nav class="article-nav" aria-label="Article navigation"> <a href="/the-aegis/bot/docs/security/">← Previous<br><strong>Security architecture</strong></a> <a href="/the-aegis/bot/docs/privacy/">Next →<br><strong>Privacy and data management</strong></a> </nav> </article> <nav class="article-toc" aria-label="On this page" data-pagefind-ignore="all"><details open><summary>On this page</summary><a style="padding-inline-start: 0rem" href="#bring-your-own-bot-and-ai-keys">Bring Your Own Bot and AI Keys</a><a style="padding-inline-start: 0.7rem" href="#bring-your-own-bot-identity-byob">Bring Your Own Bot Identity (BYOB)</a><a style="padding-inline-start: 0.7rem" href="#bring-your-own-key-byok">Bring Your Own Key (BYOK)</a></details></nav> </div> <script>
+    (() => {
+      document.querySelectorAll('.article-content h2[id], .article-content h3[id]').forEach((heading) => {
+        if (!heading.querySelector('.heading-anchor')) {
+          const anchor = document.createElement('a');
+          anchor.className = 'heading-anchor';
+          anchor.href = `#${heading.id}`;
+          anchor.setAttribute('aria-label', `Link to ${heading.textContent}`);
+          anchor.textContent = '#';
+          heading.appendChild(anchor);
+        }
+      });
+
+      document.querySelectorAll('.article-content pre').forEach((pre) => {
+        if (pre.querySelector('.copy-code-button')) return;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'copy-code-button';
+        button.textContent = 'Copy';
+        button.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(pre.querySelector('code')?.textContent ?? pre.textContent ?? '');
+            button.textContent = 'Copied';
+            setTimeout(() => { button.textContent = 'Copy'; }, 1600);
+          } catch {
+            button.textContent = 'Unavailable';
+          }
+        });
+        pre.appendChild(button);
+      });
+
+      const tocLinks = [...document.querySelectorAll('.article-toc a')];
+      const headings = tocLinks.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1)))).filter(Boolean);
+      if (!tocLinks.length || !('IntersectionObserver' in window)) return;
+      const observer = new IntersectionObserver((entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (!visible) return;
+        tocLinks.forEach((link) => link.classList.toggle('is-active', link.hash === `#${visible.target.id}`));
+      }, { rootMargin: '-20% 0px -70% 0px' });
+      headings.forEach((heading) => observer.observe(heading));
+    })();
+  </script> </main> <footer class="site-footer" data-pagefind-ignore="all"> <div class="container footer-inner"> <div class="footer-brand"> <a class="brand" href="/"><img class="brand-mark brand-logo" src="/assets/drkavinet/mark.webp" alt="" width="40" height="40"><span>DRKAVINET</span></a> <p>An independent open-source software and research initiative with a portfolio of open-source projects, independently led by a solo developer.</p> <a class="footer-contact" href="/contact/">Get in touch <span aria-hidden="true">→</span></a> </div> <nav class="footer-links" aria-label="Projects"> <h2>Projects</h2> <a href="/filenvo/">Filenvo</a> <a href="/the-aegis/">THE AEGIS</a> </nav> <nav class="footer-links" aria-label="About and contact"> <h2>About</h2> <a href="/about/">About DRKAVINET</a> <a href="/contact/">Contact</a> </nav> <div class="footer-links footer-social"> <h2>Elsewhere</h2> <a href="https://www.linkedin.com/in/kavishka-chathuranga-229941209/" rel="me noopener noreferrer">LinkedIn</a> <a href="https://github.com/kavidev33" rel="me noopener noreferrer">GitHub</a> <a href="https://www.f6s.com/kavishka-chathuranga" rel="me noopener noreferrer">F6S profile</a> <a href="https://www.f6s.com/aegisfs" rel="me noopener noreferrer">AegisFS on F6S</a> </div> </div> <div class="container footer-meta"> <span>© 2026 DRKAVINET</span> <span>Independent software &amp; research</span><button class="motion-toggle" type="button" id="motion-toggle" aria-label="Motion effects" aria-pressed="false"><span>Motion</span><span class="motion-switch-track" aria-hidden="true"></span><span data-motion-state>Off</span></button> </div> </footer> <script type="module">const a=matchMedia("(prefers-reduced-motion: reduce)"),d=matchMedia("(hover: hover) and (pointer: fine)"),h=document.documentElement,s=document.querySelector("#motion-toggle"),u=[...document.querySelectorAll("[data-motion-scene]")];let i=!1;try{i=localStorage.getItem("drkavinet-motion")==="off"}catch{}const l=()=>!i&&!a.matches&&d.matches;function y(e){e.style.setProperty("--mx","0"),e.style.setProperty("--my","0"),e.style.setProperty("--lx","50%"),e.style.setProperty("--ly","50%")}function c(){const e=l();if(h.classList.toggle("motion-disabled",!e),s){const t=s.querySelector("[data-motion-state]");t?t.textContent=e?"On":"Off":s.textContent=e?"Motion: on":"Motion: off",s.setAttribute("aria-pressed",String(e)),s.disabled=a.matches||!d.matches}e||u.forEach(y)}s?.addEventListener("click",()=>{i=!i;try{localStorage.setItem("drkavinet-motion",i?"off":"on")}catch{}c()});for(const e of u){let t=0,o=null;e.addEventListener("pointermove",n=>{!l()||n.pointerType==="touch"||(o=n,!t&&(t=requestAnimationFrame(()=>{if(t=0,!l()||!o)return;const r=e.getBoundingClientRect();if(!r.width||!r.height)return;const m=Math.max(0,Math.min(1,(o.clientX-r.left)/r.width)),f=Math.max(0,Math.min(1,(o.clientY-r.top)/r.height));e.style.setProperty("--mx",(m*2-1).toFixed(3)),e.style.setProperty("--my",(f*2-1).toFixed(3)),e.style.setProperty("--lx",m*100+"%"),e.style.setProperty("--ly",f*100+"%")})))}),e.addEventListener("pointerleave",()=>{t&&cancelAnimationFrame(t),t=0,y(e)})}a.addEventListener("change",c);d.addEventListener("change",c);c();if("IntersectionObserver"in window&&!a.matches){const e=[...document.querySelectorAll("[data-motion-reveal]")],t=new IntersectionObserver(o=>{o.forEach(n=>{n.isIntersecting&&(n.target.classList.add("is-in-view"),t.unobserve(n.target))})},{threshold:.08});h.classList.add("motion-supported"),e.forEach(o=>t.observe(o))}</script> </body></html>

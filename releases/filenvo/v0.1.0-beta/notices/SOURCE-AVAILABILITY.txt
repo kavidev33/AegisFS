@@ -1,0 +1,9 @@
+# Third-party source availability
+
+Source is supplied directly without requiring private project history or user data.
+
+The unmodified MPL-2.0 cssparser 0.36.0, cssparser-macros 0.6.1, selectors 0.36.1, dtoa-short 0.3.5 and option-ext 0.2.0 `.crate` archives are in covered-source/. They are gzip-compressed tar files. SOURCE-MANIFEST.json records their locked checksums and exact upstream URLs. Retain headers and the supplied MPL text; these sources are not relicensed as Apache-2.0.
+
+covered-source/nsis-3.11-src.tar.bz2 is the complete unmodified official NSIS 3.11 source archive, SHA-256 19e72062676ebdc67c11dc032ba80b979cdbffd3886c60b04bb442cdd401ff4b. Open with a tar/bzip2-capable archive tool. It includes compression modules, original COPYING and build instructions. This supplies source for the redistributed CPL-1.0 LZMA component. COPYING, including its express linking exception, is also under licenses/packaging/. No NSIS/LZMA source modification is represented. Filenvo is separate linked code. Source is also available at https://sourceforge.net/projects/nsis/files/NSIS%203/3.11/ . Preserve these materials with redistribution; no source-access fee is charged for included archives.
+
+nsis-tauri-utils 0.5.3 original MIT/Apache texts and provenance remain under licenses/packaging/nsis-tauri-utils-0.5.3/. Tagged source: https://github.com/tauri-apps/nsis-tauri-utils/tree/nsis_tauri_utils-v0.5.3 . Existing Rust standard-library, SQLite and permissive notices are retained. Microsoft Runtime binaries are separate from these source archives.
